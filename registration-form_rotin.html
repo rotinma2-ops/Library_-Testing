@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>University Student Registration Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0f2342;
+        --ink-soft: #4a5a75;
+        --pond: #0b2a5b;
+        --pond-dark: #071c3f;
+        --mist: #eef2f7;
+        --paper: #ffffff;
+        --line: #cfd8e6;
+        --marigold: #f0b429;
+        --error: #b3261e;
+        --radius: 10px;
+        --font: "Figtree", "Noto Sans Khmer", "Segoe UI", system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font);
+        background: var(--mist);
+        color: var(--ink);
+        line-height: 1.6;
+        font-size: 16px;
+      }
+
+      /* ---------- Layout ---------- */
+      .page {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        min-height: 100vh;
+      }
+
+      .intro {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        background: var(--pond);
+        color: #fff;
+        padding: 56px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .intro h1 {
+        font-size: 34px;
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 16px;
+      }
+
+      .intro p {
+        color: #c6d6f2;
+        font-size: 15px;
+        max-width: 28ch;
+      }
+
+      .intro nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        border-left: 2px solid rgba(255, 255, 255, 0.25);
+      }
+
+      .intro nav a {
+        color: #c6d6f2;
+        text-decoration: none;
+        font-size: 15px;
+        padding: 6px 0 6px 16px;
+        margin-left: -2px;
+        border-left: 2px solid transparent;
+      }
+
+      .intro nav a:hover,
+      .intro nav a:focus-visible {
+        color: #fff;
+        border-left-color: var(--marigold);
+        outline: none;
+      }
+
+      main {
+        padding: 56px 48px 72px;
+      }
+
+      form {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      /* ---------- Sections ---------- */
+      fieldset {
+        border: none;
+        padding: 0 0 40px;
+        margin-bottom: 40px;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 32px;
+      }
+
+      legend {
+        float: left;
+        width: 100%;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        margin-bottom: 24px;
+      }
+
+      legend + * {
+        clear: both;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 24px;
+      }
+
+      .form-group {
+        margin-bottom: 22px;
+      }
+
+      /* ---------- Fields ---------- */
+      label,
+      .label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="date"],
+      select,
+      textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 15px;
+        color: var(--ink);
+        background: var(--paper);
+        padding: 11px 14px;
+        border: 1.5px solid var(--line);
+        border-radius: var(--radius);
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      select {
+        appearance: none;
+        padding-right: 40px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234a6463' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        cursor: pointer;
+      }
+
+      ::placeholder {
+        color: #8aa09f;
+      }
+
+      input:hover,
+      select:hover,
+      textarea:hover {
+        border-color: #9db5b3;
+      }
+
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: none;
+        border-color: var(--pond);
+        box-shadow: 0 0 0 3px rgba(11, 42, 91, 0.2);
+      }
+
+      input:user-invalid,
+      select:user-invalid {
+        border-color: var(--error);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 96px;
+      }
+
+      /* ---------- Gender segmented control ---------- */
+      .segmented {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .segmented label {
+        margin: 0;
+        position: relative;
+      }
+
+      .segmented input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        cursor: pointer;
+      }
+
+      .segmented span {
+        display: block;
+        text-align: center;
+        padding: 11px 14px;
+        font-size: 15px;
+        font-weight: 500;
+        background: var(--paper);
+        border: 1.5px solid var(--line);
+        border-radius: var(--radius);
+        transition: all 0.15s ease;
+      }
+
+      .segmented input:hover + span {
+        border-color: #9db5b3;
+      }
+
+      .segmented input:checked + span {
+        background: var(--pond);
+        border-color: var(--pond);
+        color: #fff;
+      }
+
+      .segmented input:focus-visible + span {
+        box-shadow: 0 0 0 3px rgba(11, 42, 91, 0.3);
+      }
+
+      /* ---------- Submit ---------- */
+      .btn-submit {
+        width: 100%;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--marigold);
+        border: none;
+        border-radius: var(--radius);
+        padding: 15px;
+        cursor: pointer;
+        transition:
+          background-color 0.15s ease,
+          transform 0.1s ease;
+      }
+
+      .btn-submit:hover {
+        background: #e5a717;
+      }
+
+      .btn-submit:active {
+        transform: scale(0.99);
+      }
+
+      .btn-submit:focus-visible {
+        outline: 3px solid var(--pond);
+        outline-offset: 3px;
+      }
+
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+      }
+
+      /* ---------- Registration receipt ---------- */
+      #output {
+        display: none;
+        margin-top: 40px;
+        background: var(--paper);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(11, 42, 91, 0.15);
+        scroll-margin-top: 24px;
+      }
+
+      #output.show {
+        display: block;
+        animation: pop 0.3s ease;
+      }
+
+      .rc-head {
+        background: var(--pond);
+        color: #fff;
+        padding: 28px 32px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .rc-avatar {
+        flex: none;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--marigold);
+        color: var(--ink);
+        display: grid;
+        place-items: center;
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      .rc-who {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .rc-who h3 {
+        font-size: 24px;
+        line-height: 1.25;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+
+      .rc-who p {
+        color: #c6d6f2;
+        font-size: 15px;
+      }
+
+      .rc-ref {
+        text-align: right;
+        font-size: 13px;
+        color: #c6d6f2;
+        line-height: 1.4;
+      }
+
+      .rc-ref strong {
+        display: block;
+        color: #fff;
+        font-size: 16px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .rc-status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 32px;
+        background: #e3f3ec;
+        color: #0f4d33;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .rc-status svg {
+        flex: none;
+      }
+
+      .rc-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 24px 32px 0;
+      }
+
+      .chip {
+        background: var(--mist);
+        color: var(--pond-dark);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 14px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .rc-body {
+        padding: 8px 32px 8px;
+      }
+
+      .rc-group {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .rc-group:last-child {
+        border-bottom: none;
+      }
+
+      .rc-group h4 {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--pond);
+        margin-bottom: 12px;
+      }
+
+      .rc-group dl {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px 24px;
+      }
+
+      .rc-group dl > div.wide {
+        grid-column: span 2;
+      }
+
+      .rc-group dt {
+        font-size: 13px;
+        color: var(--ink-soft);
+        font-weight: 500;
+      }
+
+      .rc-group dd {
+        font-size: 16px;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+      }
+
+      .rc-group dd.empty {
+        color: #8aa09f;
+      }
+
+      .rc-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 20px 32px 28px;
+        background: var(--mist);
+      }
+
+      .btn {
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 18px;
+        border-radius: var(--radius);
+        border: 1.5px solid var(--pond);
+        background: transparent;
+        color: var(--pond);
+        cursor: pointer;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .btn:hover {
+        background: var(--pond);
+        color: #fff;
+      }
+
+      .btn:focus-visible {
+        outline: 3px solid var(--marigold);
+        outline-offset: 2px;
+      }
+
+      .btn.primary {
+        background: var(--pond);
+        color: #fff;
+      }
+
+      .btn.primary:hover {
+        background: var(--pond-dark);
+      }
+
+      @media (max-width: 560px) {
+        .rc-head {
+          flex-wrap: wrap;
+          padding: 24px 20px;
+        }
+        .rc-ref {
+          text-align: left;
+          width: 100%;
+        }
+        .rc-status,
+        .rc-chips,
+        .rc-body,
+        .rc-actions {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+        .rc-group dl {
+          grid-template-columns: 1fr;
+        }
+        .rc-group dl > div.wide {
+          grid-column: auto;
+        }
+      }
+
+      @media print {
+        .intro,
+        form,
+        .rc-actions {
+          display: none !important;
+        }
+        .page {
+          display: block;
+        }
+        main {
+          padding: 0;
+        }
+        body {
+          background: #fff;
+        }
+        #output {
+          box-shadow: none;
+          margin: 0;
+          border: 1px solid var(--line);
+        }
+        .rc-head {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .page {
+          grid-template-columns: 1fr;
+        }
+        .intro {
+          position: static;
+          height: auto;
+          padding: 32px 24px;
+          gap: 20px;
+        }
+        .intro h1 {
+          font-size: 28px;
+        }
+        .intro p {
+          max-width: none;
+        }
+        .intro nav {
+          display: none;
+        }
+        main {
+          padding: 32px 24px 56px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .back-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: var(--marigold);
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none;
+        border: 2px solid var(--marigold);
+        transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+      .back-btn:hover,
+      .back-btn:focus-visible {
+        transform: translateY(-2px);
+        background: #f6c64d;
+        border-color: #f6c64d;
+        outline: none;
+      }
+      .back-btn.ghost {
+        background: transparent;
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.45);
+      }
+      .back-btn.ghost:hover,
+      .back-btn.ghost:focus-visible {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: #fff;
+      }
+
+      /* ---------- Dark blue theme + animation ---------- */
+      .intro {
+        background: linear-gradient(160deg, #0b2a5b 0%, #071c3f 60%, #050f26 100%);
+        background-size: 200% 200%;
+        animation: introShift 14s ease-in-out infinite alternate,
+          slideInLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        box-shadow: 6px 0 30px rgba(5, 15, 38, 0.35);
+      }
+      .intro h1 {
+        animation: fadeUp 0.7s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .intro p {
+        animation: fadeUp 0.7s 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .back-links .back-btn:nth-child(1) {
+        animation: fadeUp 0.6s 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .back-links .back-btn:nth-child(2) {
+        animation: fadeUp 0.6s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .intro nav {
+        animation: fadeUp 0.7s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .intro nav a {
+        transition: padding-left 0.2s ease, color 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .intro nav a:hover,
+      .intro nav a:focus-visible {
+        padding-left: 24px;
+      }
+      .back-btn svg {
+        transition: transform 0.2s ease;
+      }
+      .back-btn:hover svg {
+        transform: translateX(-3px);
+      }
+      .back-btn.ghost:hover svg {
+        transform: translateY(-2px);
+      }
+
+      main {
+        background: linear-gradient(180deg, #eef2f7 0%, #e3eaf5 100%);
+      }
+      fieldset {
+        animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      fieldset:nth-of-type(1) { animation-delay: 0.2s; }
+      fieldset:nth-of-type(2) { animation-delay: 0.4s; }
+      fieldset:nth-of-type(3) { animation-delay: 0.6s; }
+
+      input,
+      select,
+      textarea {
+        transition: border-color 0.2s ease, box-shadow 0.2s ease,
+          transform 0.2s ease;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #1d4ed8;
+        box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.18);
+        transform: translateY(-1px);
+      }
+
+      button[type="submit"] {
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      button[type="submit"]::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -80%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          100deg,
+          transparent,
+          rgba(255, 255, 255, 0.55),
+          transparent
+        );
+        transform: skewX(-20deg);
+        animation: shine 3.5s 1.2s ease-in-out infinite;
+      }
+      button[type="submit"]:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(7, 28, 63, 0.3);
+      }
+      button[type="submit"]:active {
+        transform: translateY(0);
+      }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(22px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes slideInLeft {
+        from { opacity: 0; transform: translateX(-40px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      @keyframes introShift {
+        from { background-position: 0% 0%; }
+        to { background-position: 100% 100%; }
+      }
+      @keyframes shine {
+        0% { left: -80%; }
+        40%, 100% { left: 140%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="intro">
+        <div>
+          <h1>Student registration</h1>
+          <p>
+            Fill in the three sections to enroll. Fields marked * are required.
+          </p>
+          <div class="back-links">
+            <a href="login.html" class="back-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back to login
+            </a>
+            <a href="index.html" class="back-btn ghost">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
+              IT Library home
+            </a>
+          </div>
+        </div>
+        <nav aria-label="Form sections">
+          <a href="#personal">Personal information</a>
+          <a href="#academic">Academic information</a>
+          <a href="#address">Address &amp; origin</a>
+        </nav>
+      </header>
+
+      <main>
+        <form id="registrationForm" onsubmit="handleFormSubmit(event)">
+          <!-- Personal Information -->
+          <fieldset id="personal">
+            <legend>Personal information</legend>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full name *</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  required
+                  placeholder="e.g. ម៉ា រ៉ូទីន"
+                />
+              </div>
+              <div class="form-group">
+                <label for="latinName">Name in Latin / English *</label>
+                <input
+                  type="text"
+                  id="latinName"
+                  name="latinName"
+                  required
+                  placeholder="e.g. Ma Rotin"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <span class="label" id="genderLabel">Gender *</span>
+                <div class="segmented" role="radiogroup" aria-labelledby="genderLabel">
+                  <label
+                    ><input type="radio" name="sex" value="Male" required />
+                    <span>Male</span></label
+                  >
+                  <label
+                    ><input type="radio" name="sex" value="Female" />
+                    <span>Female</span></label
+                  >
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="dob">Date of birth *</label>
+                <input type="date" id="dob" name="dob" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone number *</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  required
+                  placeholder="e.g. 012 345 678"
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">Email address</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="e.g. student@university.edu.kh"
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Academic Information -->
+          <fieldset id="academic">
+            <legend>Academic information</legend>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="faculty">Faculty / department *</label>
+                <select id="faculty" name="faculty" required>
+                  <option value="" selected hidden>Select faculty</option>
+                  <option value="Information Technology">
+                    Information Technology
+                  </option>
+                  <option value="Business Administration">
+                    Business Administration
+                  </option>
+                  <option value="Law and Social Sciences">
+                    Law and Social Sciences
+                  </option>
+                  <option value="Arts, Humanities and Foreign Languages">
+                    Arts, Humanities and Foreign Languages
+                  </option>
+                  <option value="Science and Technology">
+                    Science and Technology
+                  </option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="degree">Degree program *</label>
+                <select id="degree" name="degree" required>
+                  <option value="" selected hidden>Select degree</option>
+                  <option value="Associate">Associate degree</option>
+                  <option value="Bachelor">Bachelor's degree</option>
+                  <option value="Master">Master's degree</option>
+                  <option value="Ph.D">Ph.D.</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="academicYear">Academic year *</label>
+                <select id="academicYear" name="academicYear" required>
+                  <option value="" selected hidden>Select Year</option>
+                  <option value="Year 1">Year 1</option>
+                  <option value="Year 2">Year 2</option>
+                  <option value="Year 3">Year 3</option>
+                  <option value="Year 4">Year 4</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="shift">Study shift *</label>
+                <select id="shift" name="shift" required>
+                  <option value="" selected hidden>Select Shift</option>
+                  <option value="Morning">Morning</option>
+                  <option value="Afternoon">Afternoon</option>
+                  <option value="Evening">Evening</option>
+                  <option value="Weekend">Weekend</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Address & Background -->
+          <fieldset id="address">
+            <legend>Address &amp; origin</legend>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="province">Province / city *</label>
+                <select id="province" name="province" required>
+                  <option value="" selected hidden>Select province</option>
+                  <option value="Siem Reap">Siem Reap</option>
+                  <option value="Phnom Penh">Phnom Penh</option>
+                  <option value="Battambang">Battambang</option>
+                  <option value="Banteay Meanchey">Banteay Meanchey</option>
+                  <option value="Kampong Cham">Kampong Cham</option>
+                  <option value="Kandal">Kandal</option>
+                  <option value="Kampot">Kampot</option>
+                  <option value="Preah Sihanouk">Preah Sihanouk</option>
+                  <option value="Takeo">Takeo</option>
+                  <option value="Other">Other province</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="highSchool">High school graduated from</label>
+                <input
+                  type="text"
+                  id="highSchool"
+                  name="highSchool"
+                  placeholder="e.g. 10 January High School"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="currentAddress">Current residential address</label>
+              <textarea
+                id="currentAddress"
+                name="currentAddress"
+                placeholder="House number, street, village, commune, district"
+              ></textarea>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-submit">Submit registration</button>
+
+        </form>
+
+        <section id="output" aria-live="polite" tabindex="-1"></section>
+      </main>
+    </div>
+
+    <script>
+      const GROUPS = [
+        {
+          title: "Personal information",
+          fields: [
+            ["fullName", "Full name"],
+            ["latinName", "Name in Latin / English"],
+            ["sex", "Gender"],
+            ["dob", "Date of birth", "date"],
+            ["phone", "Phone number"],
+            ["email", "Email address"],
+          ],
+        },
+        {
+          title: "Academic information",
+          fields: [
+            ["faculty", "Faculty / department"],
+            ["degree", "Degree program"],
+            ["academicYear", "Academic year"],
+            ["shift", "Study shift"],
+          ],
+        },
+        {
+          title: "Address & origin",
+          fields: [
+            ["province", "Province / city"],
+            ["highSchool", "High school graduated from"],
+            ["currentAddress", "Current residential address", "wide"],
+          ],
+        },
+      ];
+
+      const form = document.getElementById("registrationForm");
+      const output = document.getElementById("output");
+      let lastSummary = "";
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function formatDate(value) {
+        if (!value) return "";
+        const d = new Date(value + "T00:00:00");
+        return isNaN(d)
+          ? value
+          : d.toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            });
+      }
+
+      function initials(name) {
+        const parts = name.trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return "?";
+        return parts.length === 1
+          ? parts[0].charAt(0).toUpperCase()
+          : (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+      }
+
+      function handleFormSubmit(event) {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        Object.keys(data).forEach((k) => (data[k] = String(data[k]).trim()));
+
+        const now = new Date();
+        const ref =
+          "REG-" +
+          now.getFullYear() +
+          "-" +
+          String(Math.floor(1000 + Math.random() * 9000));
+
+        output.replaceChildren();
+
+        // Header
+        const head = el("div", "rc-head");
+        head.append(el("div", "rc-avatar", initials(data.latinName)));
+        const who = el("div", "rc-who");
+        who.append(el("h3", "", data.fullName), el("p", "", data.latinName));
+        const refBox = el("div", "rc-ref");
+        refBox.append(
+          "Reference no.",
+          el("strong", "", ref),
+          now.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })
+        );
+        head.append(who, refBox);
+
+        // Status
+        const status = el("div", "rc-status");
+        status.innerHTML =
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>';
+        status.append("Registration submitted");
+
+        // Chips
+        const chips = el("div", "rc-chips");
+        [data.faculty, data.degree, data.academicYear, data.shift + " shift"]
+          .filter((v) => v && !v.startsWith("undefined"))
+          .forEach((v) => chips.append(el("span", "chip", v)));
+
+        // Groups
+        const body = el("div", "rc-body");
+        const summaryLines = ["Reference no.: " + ref];
+        GROUPS.forEach((g) => {
+          const group = el("div", "rc-group");
+          group.append(el("h4", "", g.title));
+          const dl = el("dl");
+          g.fields.forEach(([key, label, kind]) => {
+            const raw = data[key] || "";
+            const value = kind === "date" ? formatDate(raw) : raw;
+            const row = el("div", kind === "wide" ? "wide" : "");
+            const dd = el("dd", value ? "" : "empty", value || "Not provided");
+            row.append(el("dt", "", label), dd);
+            dl.append(row);
+            summaryLines.push(label + ": " + (value || "-"));
+          });
+          group.append(dl);
+          body.append(group);
+        });
+        lastSummary = summaryLines.join("\n");
+
+        // Actions
+        const actions = el("div", "rc-actions");
+        const editBtn = el("button", "btn primary", "Edit details");
+        const copyBtn = el("button", "btn", "Copy summary");
+        const printBtn = el("button", "btn", "Print");
+        const newBtn = el("button", "btn", "New registration");
+        [editBtn, copyBtn, printBtn, newBtn].forEach((b) => (b.type = "button"));
+
+        editBtn.onclick = () => {
+          output.classList.remove("show");
+          form.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+        copyBtn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(lastSummary);
+            copyBtn.textContent = "Copied";
+          } catch (e) {
+            copyBtn.textContent = "Copy failed";
+          }
+          setTimeout(() => (copyBtn.textContent = "Copy summary"), 1800);
+        };
+        printBtn.onclick = () => window.print();
+        newBtn.onclick = () => {
+          form.reset();
+          output.classList.remove("show");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        actions.append(editBtn, copyBtn, printBtn, newBtn);
+
+        output.append(head, status, chips, body, actions);
+        output.classList.add("show");
+        output.focus({ preventScroll: true });
+        output.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    </script>
+  </body>
+</html>
